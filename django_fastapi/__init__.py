@@ -1,4 +1,5 @@
 import django
+from a2wsgi import ASGIMiddleware
 from django.core.exceptions import ImproperlyConfigured
 
 from .registry import get_default_api
@@ -13,3 +14,7 @@ def get_asgi_application():
             '"django_fastapi" to INSTALLED_APPS'
         )
     return api
+
+
+def get_wsgi_application():
+    return ASGIMiddleware(get_asgi_application())

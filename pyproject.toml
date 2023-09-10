@@ -30,7 +30,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Intended Audience :: Developers",
 ]
-dependencies = ["fastapi", "django"]
+dependencies = ["fastapi", "django", "a2wsgi"]
 
 [project.optional-dependencies]
 daphne = ["daphne"]
