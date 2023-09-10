@@ -1,13 +1,16 @@
-.PHONY: package upload
+.PHONY: package upload clean
 
 env:
 	python3 -m venv env
-	pip install wheel twine
+	@source env/bin/activate && pip install -U pip wheel twine build
 
 package: env
 	@rm -rf dist
 	@mkdir dist
-	@source env/bin/activate && python setup.py clean sdist bdist_wheel
+	@source env/bin/activate && python3 -m build
 
 upload: package
 	twine upload --verbose --skip-existing dist/*
+
+clean:
+	rm -rf env && rm -rf dist
