@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 description = "Build FastAPI app top of Django"
 name = "django-fastapi-bridge"
-version = "0.1-4"
+version = "0.2"
 authors = [{ name = "Marcin Nowak", email = "marcin.j.nowak@gmail.com" }]
 readme = "README.md"
 requires-python = ">=3.9"
