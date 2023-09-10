@@ -1,11 +1,3 @@
-import os
-import sys
+from . import get_wsgi_application
 
-import django
-
-from .registry import get_default_api
-
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "webapi_prj.settings")
-
-django.setup(set_prefix=False)
-api = get_default_api()
+application = get_wsgi_application()
